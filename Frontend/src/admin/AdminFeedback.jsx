@@ -1,8 +1,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 
-const API = "http://localhost:5000/api/admin/feedback";
-
+const API = `${import.meta.env.VITE_API_URL}/admin/feedback`;
 const AdminFeedback = () => {
   const [feedback, setFeedback] = useState([]);
   const [loading, setLoading] = useState(true);

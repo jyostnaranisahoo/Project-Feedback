@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const Events = () => {
   const [eventList, setEventList] = useState([]);
@@ -19,7 +19,6 @@ const Events = () => {
         }
 
         const data = await response.json();
-
         setEventList(data.events);
       } catch (error) {
         setError(error.message);
@@ -41,7 +40,6 @@ const Events = () => {
 
   return (
     <div className="events">
-
       <div className="page-heading">
         <p className="small-title">
           DISCOVER & EXPERIENCE
@@ -56,11 +54,8 @@ const Events = () => {
       </div>
 
       <div className="event-container">
-
         {eventList.map((event) => (
-
           <div className="event-card" key={event._id}>
-
             <div className="event-icon">
               {event.icon}
             </div>
@@ -72,7 +67,6 @@ const Events = () => {
             <h2>{event.name}</h2>
 
             <p>📅 {event.date}</p>
-
             <p>📍 {event.location}</p>
 
             <Link
@@ -81,13 +75,9 @@ const Events = () => {
             >
               Give Feedback →
             </Link>
-
           </div>
-
         ))}
-
       </div>
-
     </div>
   );
 };

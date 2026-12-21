@@ -1,8 +1,8 @@
 
 import React, { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api/admin";
-const EVENTS_API = "http://localhost:5000/api/events";
+const API = `${import.meta.env.VITE_API_URL}/admin`;
+const EVENTS_API = `${import.meta.env.VITE_API_URL}/events`;
 
 const emptyForm = {
   name: "",

@@ -8,8 +8,7 @@ import {
 } from "react-router-dom";
 import "./Admin.css";
 
-const API = "http://localhost:5000/api/admin";
-
+const API = `${import.meta.env.VITE_API_URL}/admin`;
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const location = useLocation();
